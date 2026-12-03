@@ -980,4 +980,74 @@ async function start() {
   html body #rec6344287803 form{padding-top:0!important}
 }
 </style>
+<!-- Золотой отвес «Заказать»: спускается по нитке вместе с прокруткой и ведёт к форме заявки -->
+<style>
+.mz-otves{position:fixed;right:18px;top:0;z-index:900;width:104px;pointer-events:none;transform:translate3d(0,var(--y,120px),0);transition:opacity .3s,visibility .3s}
+.mz-otves__nit{position:absolute;left:50%;bottom:calc(100% - 3px);width:2px;margin-left:-1px;height:68px;background:linear-gradient(to top,#C98F1B 0,#E7B23C 50%,rgba(231,178,60,0) 100%)}
+.mz-otves__ves{display:block;position:relative;width:104px;padding-top:12px;transform-origin:50% -220px;rotate:var(--a,0deg);transition:rotate .5s cubic-bezier(.3,1.8,.5,1)}
+.mz-otves__ushko{position:absolute;left:50%;top:0;width:22px;height:18px;margin-left:-11px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#8F5F0C,#FFE9A6 42%,#B57C14)}
+.mz-otves a{pointer-events:auto;position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;text-decoration:none;
+ font:900 17px/1 "Bitter",Georgia,serif;color:#0A3F35!important;text-shadow:0 1px 0 rgba(255,244,200,.85);
+ background:radial-gradient(circle at 34% 26%,#FFFBE6 0,#FFE68F 16%,#F8C23A 44%,#D8961A 70%,#9C660C 100%);
+ box-shadow:inset 0 -9px 14px rgba(110,66,0,.5),inset 0 6px 9px rgba(255,252,230,.85),0 0 0 3px #FFE39A,0 0 0 5px #A86F0E,0 18px 22px -6px rgba(40,24,0,.5);transition:filter .2s,scale .2s}
+.mz-otves a::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(120,76,4,.45);box-shadow:0 1px 0 rgba(255,246,205,.8),inset 0 1px 0 rgba(255,246,205,.7)}
+.mz-otves a:hover{filter:brightness(1.07);scale:1.06}
+.mz-otves a:active{scale:.96}
+.mz-otves a:focus-visible{outline:3px solid #0F6B5C;outline-offset:9px}
+.mz-otves__ostrie{display:block;width:30px;height:30px;margin:2px auto 0;background:linear-gradient(90deg,#8F5F0C,#FFE08A 40%,#C4881A 62%,#7C5108);clip-path:polygon(0 0,100% 0,50% 100%)}
+.mz-otves.is-off{opacity:0;visibility:hidden}
+.mz-otves.is-off a{pointer-events:none}
+@media (min-width:641px) and (max-width:1480px){
+ .mz-otves{right:3px;width:78px}
+ .mz-otves__ves{width:78px;padding-top:10px}
+ .mz-otves a{width:78px;height:78px;font-size:13px}
+ .mz-otves a::before{inset:5px}
+ .mz-otves__ushko{width:17px;height:14px;margin-left:-8px}
+ .mz-otves__ostrie{width:22px;height:21px}
+}
+@media (max-width:640px){
+ .mz-otves{right:4px;width:64px}
+ .mz-otves__ves{width:64px;padding-top:9px}
+ .mz-otves a{width:64px;height:64px;font-size:11px}
+ .mz-otves a::before{inset:5px}
+ .mz-otves__ushko{width:16px;height:13px;margin-left:-8px}
+ .mz-otves__ostrie{width:20px;height:19px}
+}
+@media (prefers-reduced-motion:reduce){.mz-otves__ves{rotate:0deg!important;transition:none}}
+@media print{.mz-otves{display:none}}
+</style>
+<div class="mz-otves" id="mzOtves">
+  <div class="mz-otves__ves"><span class="mz-otves__nit" aria-hidden="true"></span><span class="mz-otves__ushko" aria-hidden="true"></span><a href="#str10">Заказать</a><span class="mz-otves__ostrie" aria-hidden="true"></span></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('mzOtves'); if(!box) return;
+  document.body.appendChild(box);
+  var link=box.querySelector('a'), last=window.pageYOffset, stop, wait=false;
+  function form(){return document.getElementById('str10')}
+  function draw(){
+    wait=false;
+    var y=window.pageYOffset, h=window.innerHeight, f=form();
+    var end=f?f.getBoundingClientRect().top+y-h*.6:document.documentElement.scrollHeight-h;
+    var p=Math.min(1,Math.max(0,y/Math.max(1,end)));
+    var from=window.innerWidth<=640?Math.round(h*.66):Math.max(172,Math.round(h*.24)), to=h-box.offsetHeight-24;
+    box.style.setProperty('--y',Math.round(from+(Math.max(from,to)-from)*p)+'px');
+    var r=f&&f.getBoundingClientRect(), foot=document.querySelector('.mz-foot');
+    box.classList.toggle('is-off',!!((r&&r.top<h*.75&&r.bottom>h*.2)||(foot&&foot.getBoundingClientRect().top<h*.8)));
+    var d=y-last; last=y;
+    if(d){box.style.setProperty('--a',Math.max(-7,Math.min(7,d/9))+'deg');clearTimeout(stop);stop=setTimeout(function(){box.style.setProperty('--a','0deg')},140)}
+  }
+  function ask(){if(!wait){wait=true;requestAnimationFrame(draw)}}
+  link.addEventListener('click',function(e){
+    var f=form(); if(!f) return;
+    e.preventDefault(); e.stopPropagation();
+    var t=document.getElementById('str10'), el=t&&t.contains(f)?t:f;
+    window.scrollTo({top:el.getBoundingClientRect().top+window.pageYOffset-8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  });
+  window.addEventListener('scroll',ask,{passive:true});
+  window.addEventListener('resize',ask);
+  window.addEventListener('load',ask);
+  draw();
+})();
+</script>
 </body></html>
