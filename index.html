@@ -6,7 +6,7 @@
 <meta name="description" content="Студия «Мастер»: сайты для малого бизнеса и предпринимателей. Копия сайта irinamaster.com.">
 <style>html,body{margin:0;padding:0}</style></head><body>
 <!-- Главная «Мята золотая», 28.12.2026. Исходники: 01_Проекты/glavnaya-redesign -->
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/+esm"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>*{box-sizing:border-box;margin:0;padding:0}html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
 :root{--em:#0f6b59;--deep:#0a4a3f;--saf:#f5b82e;--paper:#fff9ea;--ink:#0c5145;--soft:#3b6f64;--line:#cfe0d3}
 body{font:17px/1.55 "Golos Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
@@ -65,9 +65,9 @@ html{scroll-behavior:smooth;scroll-padding-top:62px}.film video{display:block;wi
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}}
 
 .chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.bk{min-height:440px}.bk .book{transition:opacity .5s,visibility .5s}.scene3d{position:absolute;inset:-40px -70px -74px -54px;z-index:2;pointer-events:none}.scene3d.is-live{pointer-events:auto}.scene3d canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s}.scene3d canvas:active{cursor:grabbing}.scene3d.is-live canvas{opacity:1}.scene3d canvas:focus-visible{outline:3px solid var(--deep);outline-offset:-8px;border-radius:20px}
-.bk:has(.is-live) .book{opacity:0;visibility:hidden}.bk:has(.is-live):before{right:90px;top:-34px;width:470px;height:470px}
+/*bez-melkaniya*/.bk:not(:has(.is-failed)) .book{opacity:0;visibility:hidden}.bk:not(:has(.is-live,.is-failed)) .book{animation:zapas .5s 14s forwards}@keyframes zapas{to{opacity:1;visibility:visible}}.bk:before{right:90px;top:-34px;width:470px;height:470px}
 .hint{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:14.5px;color:var(--soft);opacity:0;z-index:3;pointer-events:none}.hint{transition:opacity .3s}.is-live+.hint{opacity:1}.tronuli+.hint{opacity:0}
-@media(max-width:860px){.bk{min-height:330px}.scene3d{inset:-24px -18px -34px}.bk:has(.is-live):before{width:270px;height:270px;right:36px;top:14px}.hint{bottom:-20px}}
+@media(max-width:860px){.bk{min-height:330px}.scene3d{inset:-24px -18px -34px}.bk:before{width:270px;height:270px;right:36px;top:14px}.hint{bottom:-20px}}
 
 .top{position:fixed;left:0;right:0;top:0;background:none;border:0;pointer-events:none;padding-top:12px}.top__g{pointer-events:auto;height:92px;gap:30px}
 .logo{display:block;flex:none;line-height:0}.logo img{width:92px;height:92px;border-radius:50%;filter:drop-shadow(0 8px 12px #0a4a3f40)}
@@ -127,7 +127,7 @@ const SHOTS = { 'taxi-d': 'assets/taxi-d.webp', 'g-bodrum': 'assets/g-bodrum.web
 let THREE, RoundedBoxGeometry, RoomEnvironment;
 // если 3D не загрузилось, на обложке остаётся чертёж
 const fail = e => { console.error(e); box.classList.add('is-failed'); };
-const slow = setTimeout(() => box.classList.contains('is-live') || box.classList.add('is-failed'), 12000);
+const slow = setTimeout(() => box.classList.contains('is-live') || box.classList.add('is-failed'), 10000);
 (async () => {
   THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm');
   ({ RoundedBoxGeometry } = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm'));
@@ -282,7 +282,8 @@ async function start() {
     world.rotation.set(rx, ry + spin, 0);
     renderer.render(scene, cam);
   });
-  clearTimeout(slow); box.classList.remove('is-failed'); box.classList.add('is-live');
+  if (box.classList.contains('is-failed')) { renderer.setAnimationLoop(null); renderer.domElement.remove(); return; }
+  clearTimeout(slow); box.classList.add('is-live');
 }
 </script><script>(function(){var t=document.querySelector('.top'),f=function(){t.classList.toggle('scr',scrollY>60)};addEventListener('scroll',f,{passive:true});f()})()</script></div><script>document.documentElement.lang="ru";[].forEach.call(document.querySelectorAll('link[rel*="icon"]'),function(l){l.remove()});(function(l){l.rel='icon';l.href='https://irinkalitvinova-dot.github.io/irinamaster/assets/favicon.ico';document.head.appendChild(l)})(document.createElement('link'));(function(){var d=new Date();[].forEach.call(document.querySelectorAll('.mes'),function(e){e.textContent='Январь Февраль Март Апрель Май Июнь Июль Август Сентябрь Октябрь Ноябрь Декабрь'.split(' ')[d.getMonth()]+' '+d.getFullYear()})})()</script><script>(function(){function m(){var f=document.getElementById('rec6344287803'),k=document.getElementById('mesto-formy');if(f&&k&&f.parentNode!=k)k.appendChild(f)}m();document.addEventListener('DOMContentLoaded',m)})()</script><script>
 /* защита от копирования: правая кнопка, выделение, перетаскивание картинок, Ctrl+C/X/S/U/A */
